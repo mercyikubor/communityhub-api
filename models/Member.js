@@ -2,14 +2,10 @@ import mongoose from "mongoose";
 
 const memberSchema = new mongoose.Schema(
   {
-    fullName: {
-      type: String,
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
       required: true,
-    },
-    email: {
-      type: String,
-      required: true,
-      unique: true,
     },
     phoneNumber: {
       type: String,
@@ -20,7 +16,7 @@ const memberSchema = new mongoose.Schema(
       enum: ["Male", "Female"],
       required: true,
     },
-    departments: {
+    department: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Department",
     },

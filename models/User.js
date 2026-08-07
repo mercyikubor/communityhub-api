@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    username: {
+    fullName: {
       type: String,
       required: true,
     },
@@ -19,6 +19,26 @@ const userSchema = new mongoose.Schema(
       type: String,
       enum: ["admin", "member"],
       default: "member",
+    },
+
+    isEmailVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+    verificationOtp: {
+      type: String,
+    },
+
+    verificationOtpExpires: {
+      type: Date,
+    },
+    passwordResetOtp: {
+      type: String,
+    },
+
+    passwordResetOtpExpires: {
+      type: Date,
     },
   },
   {
