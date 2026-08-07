@@ -14,17 +14,25 @@ const eventSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
+    eventTime: {
+      type: String,
+    },
     eventLocation: {
       type: String,
       required: true,
     },
-    eventFlyers: {
+    eventFlyer: {
       type: String,
     },
     eventStatus: {
       type: String,
       enum: ["Upcoming", "Ongoing", "Completed", "Cancelled", "Postponed"],
       default: "Upcoming",
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
   },
   {
