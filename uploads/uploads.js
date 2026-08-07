@@ -5,7 +5,7 @@ import cloudinary from "../config/cloudinary.js";
 const storage = new CloudinaryStorage({
   cloudinary,
   params: {
-    folder: "communityHub/profile-pictures",
+    folder: "communityHub",
     allowed_formats: ["jpg", "jpeg", "png"],
   },
 });
