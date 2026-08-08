@@ -1,15 +1,19 @@
 import express from "express";
-import dotenv from "dotenv";
 import connectDB from "./config/db.js";
-
-dotenv.config();
+import memberRoutes from "./routes/memberRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js";
+import departmentRoutes from "./routes/departmentRoutes.js";
 
 const app = express();
 
+app.use(express.json());
+
+app.use("/api/members", memberRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/departments", departmentRoutes);
+
 connectDB();
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+export default app;
