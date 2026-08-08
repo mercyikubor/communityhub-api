@@ -194,5 +194,3 @@ Admin-only endpoints require the logged-in user's account to have the `admin` ro
 |---|---|---|
 | Mercy Ikubor | BAD/2026/TC-7/0016 | Authentication, Member Management, Event Management, File Uploads |
 | Michael Samuel Oche (Samstar) | BAD/2026/TC-7/0175 | Department Management, Attendance Management, Announcement Management |
-
-Built as a Backend Engineering capstone project at the Federal University of Technology, Minna (FUTMinna).
